@@ -1,0 +1,40 @@
+{
+  "name": "claude-sandbox-dotnet",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // Podman-specific: keep host UID mapping sane on bind mounts, and allow the
+  // container to manage its own firewall (inside its own network namespace only).
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW",
+    "--userns=keep-id:uid=1000,gid=1000",
+    "--security-opt=label=disable",
+    "--memory=6g"
+  ],
+  "containerUser": "claude",
+  "remoteUser": "claude",
+  "updateRemoteUserUID": false,
+
+  "mounts": [
+    "source=claude-config-${devcontainerId},target=/home/claude/.claude,type=volume",
+    "source=claude-nuget-${devcontainerId},target=/home/claude/.nuget,type=volume",
+    "source=${localWorkspaceFolder}/.devcontainer,target=/workspace/.devcontainer,type=bind,readonly"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/claude/.claude",
+    "DISABLE_AUTOUPDATER": "1"
+  },
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+
+  "forwardPorts": [5080],
+  "postStartCommand": "sudo /usr/local/bin/init-firewall.sh",
+  "waitFor": "postStartCommand",
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code", "ms-dotnettools.csdevkit"]
+    }
+  }
+}

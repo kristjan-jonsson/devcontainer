@@ -1,0 +1,16 @@
+# One hostname per line. Re-resolved every 10s by init-firewall.sh.
+# GitHub is handled separately via https://api.github.com/meta ranges.
+# Rebuild the container after editing (file is baked into the image).
+
+# Claude Code
+api.anthropic.com
+claude.ai
+claude.com
+platform.claude.com
+statsig.anthropic.com
+sentry.io
+
+# .NET / NuGet
+api.nuget.org
+globalcdn.nuget.org
+learn.microsoft.com
